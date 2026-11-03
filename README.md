@@ -7,7 +7,7 @@ This project fetches Taiwan's monthly exchange rate data (GC331) from the offici
 - Fetches exchange rate data from the Taiwan government API
 - Saves current data to `gc331_current.json`
 - Archives historical data to `histories/{start}.json`
-- Automated execution via GitHub Actions on the 5th, 15th, and 25th of each month
+- Automated refresh via GitHub Actions every six hours, with retries for delayed or unavailable data
 
 ## Setup
 
@@ -23,10 +23,14 @@ npm start
 
 ## GitHub Actions
 
-The workflow is configured to run automatically on:
-- 5th of every month at 00:00 UTC (08:00 Taiwan Time)
-- 15th of every month at 00:00 UTC (08:00 Taiwan Time)
-- 25th of every month at 00:00 UTC (08:00 Taiwan Time)
+The workflow refreshes the official **current-period** JSON every six hours at
+00:17, 06:17, 12:17, and 18:17 UTC (08:17, 14:17, 20:17, and 02:17 Taiwan time).
+GitHub scheduled runs may be delayed. Failed fetches are retried up to three times,
+and concurrent runs are serialized. Historical files retain their original values.
+
+Consumers should poll for the history file matching the service date and retry
+when it is unavailable; do not assume a future period is published on the 5th,
+15th, or 25th. Those dates are not the schedule of this current-period feed.
 
 You can also trigger it manually from the Actions tab in GitHub.
 

@@ -2,15 +2,19 @@ name: Fetch GC331 Exchange Rate
 
 on:
   schedule:
-    # Run at 00:00 UTC (08:00 Taiwan Time) on the 5th, 15th, and 25th of each month
-    - cron: '0 0 1 * *'   # 5th of every month
-    - cron: '0 0 11 * *'  # 15th of every month
-    - cron: '0 0 21 * *'  # 25th of every month
+    # Refresh current-period data every six hours; retry delayed publications.
+    # Minute 17 avoids the busiest start-of-hour scheduled Actions window.
+    - cron: '17 */6 * * *'
   workflow_dispatch:  # Allow manual trigger
+
+concurrency:
+  group: gc331-fetch
+  cancel-in-progress: false
 
 jobs:
   fetch:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     permissions:
       contents: write
 
@@ -25,10 +29,17 @@ jobs:
           cache: 'npm'
 
       - name: Install dependencies
-        run: npm install
+        run: npm ci
 
       - name: Fetch GC331 data
-        run: npm start
+        run: |
+          for attempt in 1 2 3; do
+            if timeout 60s npm start; then
+              exit 0
+            fi
+            if [ "$attempt" -lt 3 ]; then sleep 20; fi
+          done
+          exit 1
 
       - name: Commit and push changes
         run: |
