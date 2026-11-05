@@ -1,131 +1,131 @@
 {
-	"start": "20261101",
-	"end": "20261110",
+	"start": "20261111",
+	"end": "20261120",
 	"items": [
 		{
 			"code": "ARS",
-			"buyValue": "0.02127",
-			"sellValue": "0.02134"
+			"buyValue": "0.02117",
+			"sellValue": "0.02123"
 		},
 		{
 			"code": "AUD",
-			"buyValue": "22.71",
-			"sellValue": "22.91"
+			"buyValue": "22.96",
+			"sellValue": "23.16"
 		},
 		{
 			"code": "BRL",
-			"buyValue": "6.46128",
-			"sellValue": "6.48119"
+			"buyValue": "5.98214",
+			"sellValue": "6.00036"
 		},
 		{
 			"code": "CAD",
-			"buyValue": "23.1",
-			"sellValue": "23.3"
+			"buyValue": "23.46",
+			"sellValue": "23.66"
 		},
 		{
 			"code": "CHF",
-			"buyValue": "39.36",
-			"sellValue": "39.61"
+			"buyValue": "40.18",
+			"sellValue": "40.43"
 		},
 		{
 			"code": "CLP",
-			"buyValue": "0.03317",
-			"sellValue": "0.03328"
+			"buyValue": "0.03345",
+			"sellValue": "0.03355"
 		},
 		{
 			"code": "CNY",
-			"buyValue": "4.847",
-			"sellValue": "4.897"
+			"buyValue": "4.904",
+			"sellValue": "4.954"
 		},
 		{
 			"code": "DKK",
-			"buyValue": "4.8777",
-			"sellValue": "4.8927"
+			"buyValue": "4.9169",
+			"sellValue": "4.9319"
 		},
 		{
 			"code": "EUR",
-			"buyValue": "36.2",
-			"sellValue": "36.6"
+			"buyValue": "36.77",
+			"sellValue": "37.17"
 		},
 		{
 			"code": "GBP",
-			"buyValue": "43.29",
-			"sellValue": "43.69"
+			"buyValue": "44.1",
+			"sellValue": "44.5"
 		},
 		{
 			"code": "HKD",
-			"buyValue": "4.115",
-			"sellValue": "4.175"
+			"buyValue": "4.161",
+			"sellValue": "4.221"
 		},
 		{
 			"code": "IDR",
-			"buyValue": "0.00193",
-			"sellValue": "0.00194"
+			"buyValue": "0.00181",
+			"sellValue": "0.00182"
 		},
 		{
 			"code": "ILS",
-			"buyValue": "10.5114",
-			"sellValue": "10.54379"
+			"buyValue": "10.38267",
+			"sellValue": "10.41429"
 		},
 		{
 			"code": "INR",
-			"buyValue": "0.34366",
-			"sellValue": "0.34472"
+			"buyValue": "0.34677",
+			"sellValue": "0.34782"
 		},
 		{
 			"code": "JPY",
-			"buyValue": "0.2051",
-			"sellValue": "0.2091"
+			"buyValue": "0.2059",
+			"sellValue": "0.2099"
 		},
 		{
 			"code": "KRW",
-			"buyValue": "0.02466",
-			"sellValue": "0.02473"
+			"buyValue": "0.02442",
+			"sellValue": "0.02449"
 		},
 		{
 			"code": "MYR",
-			"buyValue": "7.9572",
-			"sellValue": "7.9817"
+			"buyValue": "8.0562",
+			"sellValue": "8.0808"
 		},
 		{
 			"code": "NOK",
-			"buyValue": "3.4729",
-			"sellValue": "3.4836"
+			"buyValue": "3.5443",
+			"sellValue": "3.5551"
 		},
 		{
 			"code": "NZD",
-			"buyValue": "18.39",
-			"sellValue": "18.59"
+			"buyValue": "18.45",
+			"sellValue": "18.65"
 		},
 		{
 			"code": "PEN",
-			"buyValue": "9.73514",
-			"sellValue": "9.76513"
+			"buyValue": "9.49118",
+			"sellValue": "9.52009"
 		},
 		{
 			"code": "PHP",
-			"buyValue": "0.5128",
-			"sellValue": "0.5143"
+			"buyValue": "0.5172",
+			"sellValue": "0.5187"
 		},
 		{
 			"code": "PLN",
-			"buyValue": "8.37419",
-			"sellValue": "8.39999"
+			"buyValue": "8.33354",
+			"sellValue": "8.35893"
 		},
 		{
 			"code": "SEK",
-			"buyValue": "3.23",
-			"sellValue": "3.33"
+			"buyValue": "3.32",
+			"sellValue": "3.42"
 		},
 		{
 			"code": "SGD",
-			"buyValue": "25.34",
-			"sellValue": "25.52"
+			"buyValue": "25.67",
+			"sellValue": "25.85"
 		},
 		{
 			"code": "THB",
-			"buyValue": "0.9478",
-			"sellValue": "0.9878"
+			"buyValue": "0.9681",
+			"sellValue": "1.0081"
 		},
 		{
 			"code": "TWD",
@@ -134,18 +134,18 @@
 		},
 		{
 			"code": "USD",
-			"buyValue": "32.455",
-			"sellValue": "32.555"
+			"buyValue": "32.83",
+			"sellValue": "32.93"
 		},
 		{
 			"code": "VND",
-			"buyValue": "0.00126",
-			"sellValue": "0.00126"
+			"buyValue": "0.00128",
+			"sellValue": "0.00128"
 		},
 		{
 			"code": "ZAR",
-			"buyValue": "1.921",
-			"sellValue": "2.001"
+			"buyValue": "1.968",
+			"sellValue": "2.048"
 		}
 	]
 }
