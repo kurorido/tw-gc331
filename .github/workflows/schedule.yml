@@ -1,11 +1,9 @@
 name: Fetch GC331 Exchange Rate
 
+# Scheduled fetches now run as a CronJob in the office k3s cluster
+# (see deploy/k8s/cronjob.yaml). GitHub-hosted runners cannot reach the source site.
 on:
-  schedule:
-    # Refresh current-period data every six hours; retry delayed publications.
-    # Minute 17 avoids the busiest start-of-hour scheduled Actions window.
-    - cron: '17 */6 * * *'
-  workflow_dispatch:  # Allow manual trigger
+  workflow_dispatch:  # Manual trigger only
 
 concurrency:
   group: gc331-fetch

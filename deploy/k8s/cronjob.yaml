@@ -1,0 +1,63 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: gc331
+---
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: gc331-fetcher
+  namespace: gc331
+spec:
+  # Every 6 hours at minute 17 (matches the previous GitHub Actions schedule)
+  schedule: "17 */6 * * *"
+  concurrencyPolicy: Forbid
+  startingDeadlineSeconds: 3600
+  successfulJobsHistoryLimit: 3
+  failedJobsHistoryLimit: 3
+  jobTemplate:
+    spec:
+      backoffLimit: 2
+      activeDeadlineSeconds: 600
+      template:
+        spec:
+          restartPolicy: Never
+          containers:
+            - name: fetch
+              image: node:20-alpine
+              imagePullPolicy: IfNotPresent
+              env:
+                - name: GITHUB_TOKEN
+                  valueFrom:
+                    secretKeyRef:
+                      name: gc331-github
+                      key: token
+              command: ["/bin/sh", "-c"]
+              args:
+                - |
+                  set -eu
+                  apk add --no-cache git >/dev/null
+                  git clone --depth 50 "https://x-access-token:${GITHUB_TOKEN}@github.com/kurorido/tw-gc331.git" /work
+                  cd /work
+                  git config user.email "action@github.com"
+                  git config user.name "GC331 CronJob"
+                  npm ci
+                  # Retry the fetch a few times; the source site is intermittently slow.
+                  for attempt in 1 2 3; do
+                    if timeout 90s npm start; then break; fi
+                    if [ "$attempt" -eq 3 ]; then echo "fetch failed"; exit 1; fi
+                    sleep 20
+                  done
+                  git add gc331_current.json histories/
+                  if git diff --staged --quiet; then
+                    echo "No changes to commit"
+                    exit 0
+                  fi
+                  git commit -m "Update GC331 exchange rate data [skip ci]"
+                  git push origin HEAD:main
+              resources:
+                requests:
+                  cpu: 50m
+                  memory: 128Mi
+                limits:
+                  memory: 256Mi
